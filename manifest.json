@@ -1,0 +1,23 @@
+{
+    "name": "CRM Extension",
+    "description": "This extention to show the content into the page",
+    "version": "1.0",
+    "manifest_version": 3,
+    "background": {
+        "service_worker": "background.js"
+      },
+      "permissions": ["tabs","activeTab","storage","scripting"],
+    "host_permissions": [
+      "http://*/*",
+      "https://*/*"
+    ],
+    "content_scripts": [
+      {
+          "matches": ["https://*/*"],
+          "js": ["content.js"]
+      }
+    ],
+    "action": {
+        "default_popup": "modal.html"
+      }
+  }
