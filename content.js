@@ -66,6 +66,8 @@ function icon_click() {
             border-radius:20px;
             background-color:white;
             width: 357px;
+            margin-left: 1085px;
+            margin-top: 14px;
             position: fixed; box-shadow: 0px 12px 48px rgba(29, 5, 64, 0.32);
             `
     );
@@ -179,10 +181,11 @@ function icon_click() {
     dialog.querySelector("button").addEventListener("click", () => {
         dialog.close();
     });
-    var emailEle = document.querySelector('.ajv .gI span').innerText.split('<', 2)[1];
-    var email = emailEle.split('>', 1);
+    var emailEle = document.querySelector('.c2 .iw span:nth-child(2)').innerText;
+    var emailEle2 = emailEle.replace('<','');
+    var email = emailEle2.replace('>','');
     document.getElementById("person_email").value = email;
-    var nameEle = document.querySelector('.ajv .gI span').innerText.split('<', 1);
+    var nameEle = document.querySelector('.c2 .iw span:nth-child(1)').innerText.split('<',1);
     document.getElementById("name").value = nameEle;
     document.getElementById('submit').addEventListener('click', save_data);
 
