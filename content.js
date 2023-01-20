@@ -56,7 +56,7 @@ function save_data() {
 
 }
 function icon_click() {
-    var turl = window.location.href;
+    var url = window.location.href;
     const modal = document.createElement("dialog");
     modal.setAttribute(
         "style", `
@@ -181,12 +181,18 @@ function icon_click() {
     dialog.querySelector("button").addEventListener("click", () => {
         dialog.close();
     });
-    var emailEle = document.querySelector('.c2 .iw span:nth-child(2)').innerText;
-    var emailEle2 = emailEle.replace('<','');
-    var email = emailEle2.replace('>','');
-    document.getElementById("person_email").value = email;
-    var nameEle = document.querySelector('.c2 .iw span:nth-child(1)').innerText.split('<',1);
-    document.getElementById("name").value = nameEle;
+    
+    var nameEle = document.querySelectorAll('[data-message-id]');
+    for (var i = 0; i < nameEle.length; i++) {
+        var name = nameEle[i].querySelector('span[data-hovercard-id][name]').innerText;
+        document.getElementById("name").value = name;
+        // var email = nameEle[i].querySelector('span[data-hovercard-id][email]');
+        // document.getElementById("person_email").value = email;
+    }
+    var emailEle = document.querySelector('.c2 .iw span:nth-child(2)')?.innerText;
+    var emailEle2 = emailEle?.replace('<','');
+    var email = emailEle2?.replace('>','');
+    document.getElementById("person_email").value = email??"";
     document.getElementById('submit').addEventListener('click', save_data);
 
 
