@@ -184,15 +184,13 @@ function icon_click() {
     
     var nameEle = document.querySelectorAll('[data-message-id]');
     for (var i = 0; i < nameEle.length; i++) {
-        var name = nameEle[i].querySelector('span[data-hovercard-id][name]').innerText;
+        var namEl = nameEle[i].querySelector('span[data-hovercard-id]');
+        var name = namEl.getAttribute('name');
+        var emailEle = namEl.getAttribute('email');
         document.getElementById("name").value = name;
-        // var email = nameEle[i].querySelector('span[data-hovercard-id][email]');
-        // document.getElementById("person_email").value = email;
+        document.getElementById("person_email").value = emailEle;
     }
-    var emailEle = document.querySelector('.c2 .iw span:nth-child(2)')?.innerText;
-    var emailEle2 = emailEle?.replace('<','');
-    var email = emailEle2?.replace('>','');
-    document.getElementById("person_email").value = email??"";
+   
     document.getElementById('submit').addEventListener('click', save_data);
 
 
