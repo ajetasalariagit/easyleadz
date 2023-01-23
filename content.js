@@ -49,20 +49,27 @@ function save_data() {
     };
     fetch('http://localhost/crm_data/submit.php', requestSubmit)
         .then((result) => {
+            console.log(result.status);
+            if(result.status === 200 ){
+                document.getElementById('loader').style.display="none";
+                document.getElementById('msg').style.display="block";
+            }
+            
             console.log("data saved");
         })
         .catch(error => console.log('error', error))
-    location.reload();
+    //location.reload();
 
 }
+
 function icon_click() {
     var url = window.location.href;
     const modal = document.createElement("dialog");
     modal.setAttribute(
         "style", `
-            height:450px;
+            height:600px;
             border: none;
-            top:150px;
+            top:75px;
             border-radius:20px;
             background-color:white;
             width: 357px;
@@ -169,18 +176,21 @@ function icon_click() {
             </select>
             <div style="margin-left: 26px;">
             <br>
-            <input type="submit" id="submit" style="margin-bottom: 24px; value="submit">
+            <input type="submit" id="submit"value="submit"><br><br>
+            <div id="msg" style="display:none;color: #3a9d1a;font-weight: 600;">Data inserted successfully</div>
+            <div id="loader" style=" border: 16px solid #f3f3f3;border-radius: 50%;border-top: 16px solid #3498db;width: 50px;height: 50px;-webkit-animation: spin 2s linear infinite; /* Safari */animation: spin 2s linear infinite;  display:none;"></div><br><br><br><br>
+            <br><br>
             </div>
             </div>
             </div>`;
-    document.body.appendChild(modal);
-    const dialog = document.querySelector("dialog");
-    dialog.showModal();
-    const iframe = document.getElementById("popup-content");
-    iframe.frameBorder = 0;
-    dialog.querySelector("button").addEventListener("click", () => {
-        dialog.close();
-    });
+            document.body.appendChild(modal);
+            const dialog = document.querySelector("dialog");
+            dialog.showModal();
+            const iframe = document.getElementById("popup-content");
+            iframe.frameBorder = 0;
+            dialog.querySelector("button").addEventListener("click", () => {
+                dialog.close();
+            });
     
     var nameEle = document.querySelectorAll('[data-message-id]');
     for (var i = 0; i < nameEle.length; i++) {
@@ -190,10 +200,12 @@ function icon_click() {
         document.getElementById("name").value = name;
         document.getElementById("person_email").value = emailEle;
     }
-   
-    document.getElementById('submit').addEventListener('click', save_data);
-
-
+     document.getElementById('submit').addEventListener("click", function(){
+        setTimeout(function(){
+            document.getElementById('loader').style.display="block";
+        }, 1000);
+        setTimeout(save_data, 3000);
+    });
 }
 
 function crm_icon() {
