@@ -193,13 +193,26 @@ function icon_click() {
             });
     
     var nameEle = document.querySelectorAll('[data-message-id]');
+
+    // TO email and name
+
     for (var i = 0; i < nameEle.length; i++) {
-        var namEl = nameEle[i].querySelector('span[data-hovercard-id]');
-        var name = namEl.getAttribute('name');
+        var namEl = nameEle[i].querySelector('.ady span[data-hovercard-id]');
         var emailEle = namEl.getAttribute('email');
-        document.getElementById("name").value = name;
         document.getElementById("person_email").value = emailEle;
     }
+    var name = document.querySelector('.ajv:nth-child(n+2) .gI span').innerText.split('<',1);
+    document.getElementById("name").value = name;
+    // FROM name and email
+
+    // for (var i = 0; i < nameEle.length; i++) {
+    //     var namEl = nameEle[i].querySelector('span[data-hovercard-id]');
+    //     var name = namEl.getAttribute('name');
+    //     var emailEle = namEl.getAttribute('email');
+    //     document.getElementById("name").value = name;
+    //     document.getElementById("person_email").value = emailEle;
+    // }
+
      document.getElementById('submit').addEventListener("click", function(){
         setTimeout(function(){
             document.getElementById('loader').style.display="block";
