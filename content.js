@@ -199,10 +199,10 @@ function icon_click() {
     for (var i = 0; i < nameEle.length; i++) {
         var namEl = nameEle[i].querySelector('.ady span[data-hovercard-id]');
         var emailEle = namEl.getAttribute('email');
+        var name = namEl.getAttribute('name');
+        document.getElementById("name").value = name;
         document.getElementById("person_email").value = emailEle;
     }
-    var name = document.querySelector('.ajv:nth-child(n+2) .gI span').innerText.split('<',1);
-    document.getElementById("name").value = name;
     // FROM name and email
 
     // for (var i = 0; i < nameEle.length; i++) {
