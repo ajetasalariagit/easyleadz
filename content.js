@@ -142,6 +142,7 @@ function icon_click() {
                 <option value="Shreyaa">Shreyaa</option>
                 <option value="Yam">Yam</option>
                 <option value="Malika">Malika</option>
+                <option value="Garima">Garima</option>
             </select>
             </div>
             <div style="margin-left: 26px;">
@@ -173,6 +174,7 @@ function icon_click() {
                 <option value="Shreyaa">Shreyaa</option>
                 <option value="Yam">Yam</option>
                 <option value="Malika">Malika</option>
+                <option value="Garima">Garima</option>
             </select>
             <div style="margin-left: 26px;">
             <br>
